@@ -4,8 +4,8 @@ import networkx as nx
 from pyvis.network import Network
 
 # 1. Define file paths (Ensure both files are in your script folder!)
-emp_file = "Employment_Services_Mock_Data-v2.xlsx"
-mh_file = "Mental_Health_Services_Mock_Data.xlsx"
+emp_file = "Skills_For_Change_Complete_Workflow_Employment_5000.xlsx"
+mh_file = "Skills_For_Change_Complete_Workflow_Mental_Health_5000.xlsx"
 
 if not os.path.exists(emp_file) or not os.path.exists(mh_file):
     raise FileNotFoundError("Please ensure both the Employment and Mental Health Excel files exist in this folder.")
