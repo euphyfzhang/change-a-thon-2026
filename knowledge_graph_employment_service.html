@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-001", "label": "SFC-2026-001", "shape": "dot", "size": 10, "title": "CLB Level: 5"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Financial Constraints", "label": "Financial Constraints", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Program", "id": "Newcomer Employment Prep", "label": "Newcomer Employment Prep", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-008", "label": "SFC-2026-008", "shape": "dot", "size": 10, "title": "CLB Level: 6"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-011", "label": "SFC-2026-011", "shape": "dot", "size": 10, "title": "CLB Level: 8"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-012", "label": "SFC-2026-012", "shape": "dot", "size": 10, "title": "CLB Level: 5"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-015", "label": "SFC-2026-015", "shape": "dot", "size": 10, "title": "CLB Level: 9"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-010", "label": "SFC-2026-010", "shape": "dot", "size": 10, "title": "CLB Level: 9"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-013", "label": "SFC-2026-013", "shape": "dot", "size": 10, "title": "CLB Level: 5"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-016", "label": "SFC-2026-016", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-018", "label": "SFC-2026-018", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-022", "label": "SFC-2026-022", "shape": "dot", "size": 10, "title": "CLB Level: 8"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-002", "label": "SFC-2026-002", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Ageism \u0026 Digital Literacy", "label": "Ageism \u0026 Digital Literacy", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Program", "id": "Career Skills Training Courses", "label": "Career Skills Training Courses", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-003", "label": "SFC-2026-003", "shape": "dot", "size": 10, "title": "CLB Level: 7"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-006", "label": "SFC-2026-006", "shape": "dot", "size": 10, "title": "CLB Level: 8"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-017", "label": "SFC-2026-017", "shape": "dot", "size": 10, "title": "CLB Level: 5"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-014", "label": "SFC-2026-014", "shape": "dot", "size": 10, "title": "CLB Level: 8"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-020", "label": "SFC-2026-020", "shape": "dot", "size": 10, "title": "CLB Level: 10"}, {"font": {"color": "white"}, "group": "Program", "id": "Youth Employment Programs", "label": "Youth Employment Programs", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-004", "label": "SFC-2026-004", "shape": "dot", "size": 10, "title": "CLB Level: 6"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-007", "label": "SFC-2026-007", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Lack of Canadian Experience", "label": "Lack of Canadian Experience", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1007", "label": "Network Support Tech", "shape": "dot", "size": 10, "title": "Wage: $34.69/hr"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-019", "label": "SFC-2026-019", "shape": "dot", "size": 10, "title": "CLB Level: 7"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-029", "label": "SFC-2026-029", "shape": "dot", "size": 10, "title": "CLB Level: 10"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-030", "label": "SFC-2026-030", "shape": "dot", "size": 10, "title": "CLB Level: 7"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-005", "label": "SFC-2026-005", "shape": "dot", "size": 10, "title": "CLB Level: 10"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Language \u0026 Local Network", "label": "Language \u0026 Local Network", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Program", "id": "Skilled Trades \u0026 Pre-Apprenticeship", "label": "Skilled Trades \u0026 Pre-Apprenticeship", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-021", "label": "SFC-2026-021", "shape": "dot", "size": 10, "title": "CLB Level: 7"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-026", "label": "SFC-2026-026", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-028", "label": "SFC-2026-028", "shape": "dot", "size": 10, "title": "CLB Level: 9"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-023", "label": "SFC-2026-023", "shape": "dot", "size": 10, "title": "CLB Level: 4"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-025", "label": "SFC-2026-025", "shape": "dot", "size": 10, "title": "CLB Level: 6"}, {"font": {"color": "white"}, "group": "Program", "id": "Occupational Bridging Program", "label": "Occupational Bridging Program", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-027", "label": "SFC-2026-027", "shape": "dot", "size": 10, "title": "CLB Level: 7"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Lack of Marketable Skills", "label": "Lack of Marketable Skills", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-009", "label": "SFC-2026-009", "shape": "dot", "size": 10, "title": "CLB Level: 9"}, {"font": {"color": "white"}, "group": "Client", "id": "SFC-2026-024", "label": "SFC-2026-024", "shape": "dot", "size": 10, "title": "CLB Level: 8"}, {"font": {"color": "white"}, "group": "Program", "id": "Workplace Career Connections", "label": "Workplace Career Connections", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1019", "label": "Loan Officer", "shape": "dot", "size": 10, "title": "Wage: $27.41/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1018", "label": "Sales Representative", "shape": "dot", "size": 10, "title": "Wage: $23.01/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1012", "label": "Customer Care Associate", "shape": "dot", "size": 10, "title": "Wage: $37.3/hr"}, {"font": {"color": "white"}, "group": "Barrier", "id": "Credential Recognition", "label": "Credential Recognition", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1001", "label": "Customer Care Associate", "shape": "dot", "size": 10, "title": "Wage: $41.61/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Rogers Communications", "label": "Rogers Communications", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1009", "label": "Operations Assistant", "shape": "dot", "size": 10, "title": "Wage: $23.97/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1013", "label": "Helpdesk Technician", "shape": "dot", "size": 10, "title": "Wage: $33.95/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1014", "label": "Financial Analyst", "shape": "dot", "size": 10, "title": "Wage: $21.17/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1002", "label": "Sales Representative", "shape": "dot", "size": 10, "title": "Wage: $33.89/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Trillium Health", "label": "Trillium Health", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1030", "label": "Network Support Tech", "shape": "dot", "size": 10, "title": "Wage: $29.78/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1003", "label": "Administrative Clerk", "shape": "dot", "size": 10, "title": "Wage: $42.05/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Scotiabank", "label": "Scotiabank", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1020", "label": "HVAC Assistant", "shape": "dot", "size": 10, "title": "Wage: $28.36/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1022", "label": "Customer Care Associate", "shape": "dot", "size": 10, "title": "Wage: $38.55/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1004", "label": "Junior QA Engineer", "shape": "dot", "size": 10, "title": "Wage: $23.56/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Loblaw Companies", "label": "Loblaw Companies", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1008", "label": "Medical Receptionist", "shape": "dot", "size": 10, "title": "Wage: $26.91/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1023", "label": "HVAC Assistant", "shape": "dot", "size": 10, "title": "Wage: $37.58/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1025", "label": "Loan Officer", "shape": "dot", "size": 10, "title": "Wage: $19.46/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1027", "label": "Administrative Clerk", "shape": "dot", "size": 10, "title": "Wage: $30.9/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1029", "label": "Program Assistant", "shape": "dot", "size": 10, "title": "Wage: $18.63/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1005", "label": "HR Assistant", "shape": "dot", "size": 10, "title": "Wage: $40.66/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "City of Toronto", "label": "City of Toronto", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1021", "label": "Inventory Clerk", "shape": "dot", "size": 10, "title": "Wage: $35.69/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1028", "label": "Loan Officer", "shape": "dot", "size": 10, "title": "Wage: $23.25/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1006", "label": "General Labourer", "shape": "dot", "size": 10, "title": "Wage: $24.92/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Amazon Logistics", "label": "Amazon Logistics", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1024", "label": "Pre-Apprentice Electrician", "shape": "dot", "size": 10, "title": "Wage: $43.07/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1010", "label": "Junior QA Engineer", "shape": "dot", "size": 10, "title": "Wage: $18.85/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Deloitte Canada", "label": "Deloitte Canada", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1011", "label": "Customer Care Associate", "shape": "dot", "size": 10, "title": "Wage: $31.07/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1015", "label": "Medical Receptionist", "shape": "dot", "size": 10, "title": "Wage: $37.87/hr"}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1016", "label": "Warehouse Associate", "shape": "dot", "size": 10, "title": "Wage: $31.43/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "TD Bank", "label": "TD Bank", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1017", "label": "Program Assistant", "shape": "dot", "size": 10, "title": "Wage: $30.74/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Bell Canada", "label": "Bell Canada", "shape": "dot", "size": 10}, {"font": {"color": "white"}, "group": "Vacancy", "id": "VAC-1026", "label": "Financial Analyst", "shape": "dot", "size": 10, "title": "Wage: $19.15/hr"}, {"font": {"color": "white"}, "group": "Employer", "id": "Aecon Group", "label": "Aecon Group", "shape": "dot", "size": 10}]);
+                  edges = new vis.DataSet([{"from": "SFC-2026-001", "relation": "HAS_BARRIER", "to": "Financial Constraints", "width": 1}, {"from": "SFC-2026-001", "relation": "ENROLLED_IN", "to": "Newcomer Employment Prep", "width": 1}, {"from": "Financial Constraints", "relation": "HAS_BARRIER", "to": "SFC-2026-008", "width": 1}, {"from": "Financial Constraints", "relation": "HAS_BARRIER", "to": "SFC-2026-011", "width": 1}, {"from": "Financial Constraints", "relation": "HAS_BARRIER", "to": "SFC-2026-012", "width": 1}, {"from": "Financial Constraints", "relation": "HAS_BARRIER", "to": "SFC-2026-015", "width": 1}, {"from": "Newcomer Employment Prep", "relation": "ENROLLED_IN", "to": "SFC-2026-010", "width": 1}, {"from": "Newcomer Employment Prep", "relation": "ENROLLED_IN", "to": "SFC-2026-013", "width": 1}, {"from": "Newcomer Employment Prep", "relation": "ENROLLED_IN", "to": "SFC-2026-016", "width": 1}, {"from": "Newcomer Employment Prep", "relation": "ENROLLED_IN", "to": "SFC-2026-018", "width": 1}, {"from": "Newcomer Employment Prep", "relation": "ENROLLED_IN", "to": "SFC-2026-022", "width": 1}, {"from": "SFC-2026-002", "relation": "HAS_BARRIER", "to": "Ageism \u0026 Digital Literacy", "width": 1}, {"from": "SFC-2026-002", "relation": "ENROLLED_IN", "to": "Career Skills Training Courses", "width": 1}, {"from": "Ageism \u0026 Digital Literacy", "relation": "HAS_BARRIER", "to": "SFC-2026-003", "width": 1}, {"from": "Ageism \u0026 Digital Literacy", "relation": "HAS_BARRIER", "to": "SFC-2026-006", "width": 1}, {"from": "Ageism \u0026 Digital Literacy", "relation": "HAS_BARRIER", "to": "SFC-2026-016", "width": 1}, {"from": "Ageism \u0026 Digital Literacy", "relation": "HAS_BARRIER", "to": "SFC-2026-017", "width": 1}, {"from": "Career Skills Training Courses", "relation": "ENROLLED_IN", "to": "SFC-2026-012", "width": 1}, {"from": "Career Skills Training Courses", "relation": "ENROLLED_IN", "to": "SFC-2026-014", "width": 1}, {"from": "Career Skills Training Courses", "relation": "ENROLLED_IN", "to": "SFC-2026-017", "width": 1}, {"from": "Career Skills Training Courses", "relation": "ENROLLED_IN", "to": "SFC-2026-020", "width": 1}, {"from": "SFC-2026-003", "relation": "ENROLLED_IN", "to": "Youth Employment Programs", "width": 1}, {"from": "Youth Employment Programs", "relation": "ENROLLED_IN", "to": "SFC-2026-004", "width": 1}, {"from": "Youth Employment Programs", "relation": "ENROLLED_IN", "to": "SFC-2026-007", "width": 1}, {"from": "Youth Employment Programs", "relation": "ENROLLED_IN", "to": "SFC-2026-015", "width": 1}, {"from": "SFC-2026-004", "relation": "HAS_BARRIER", "to": "Lack of Canadian Experience", "width": 1}, {"from": "SFC-2026-004", "relation": "MATCHED_TO", "to": "VAC-1007", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-010", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-018", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-019", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-020", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-029", "width": 1}, {"from": "Lack of Canadian Experience", "relation": "HAS_BARRIER", "to": "SFC-2026-030", "width": 1}, {"from": "SFC-2026-005", "relation": "HAS_BARRIER", "to": "Language \u0026 Local Network", "width": 1}, {"from": "SFC-2026-005", "relation": "ENROLLED_IN", "to": "Skilled Trades \u0026 Pre-Apprenticeship", "width": 1}, {"from": "Language \u0026 Local Network", "relation": "HAS_BARRIER", "to": "SFC-2026-013", "width": 1}, {"from": "Language \u0026 Local Network", "relation": "HAS_BARRIER", "to": "SFC-2026-021", "width": 1}, {"from": "Language \u0026 Local Network", "relation": "HAS_BARRIER", "to": "SFC-2026-022", "width": 1}, {"from": "Language \u0026 Local Network", "relation": "HAS_BARRIER", "to": "SFC-2026-026", "width": 1}, {"from": "Language \u0026 Local Network", "relation": "HAS_BARRIER", "to": "SFC-2026-028", "width": 1}, {"from": "Skilled Trades \u0026 Pre-Apprenticeship", "relation": "ENROLLED_IN", "to": "SFC-2026-008", "width": 1}, {"from": "Skilled Trades \u0026 Pre-Apprenticeship", "relation": "ENROLLED_IN", "to": "SFC-2026-019", "width": 1}, {"from": "Skilled Trades \u0026 Pre-Apprenticeship", "relation": "ENROLLED_IN", "to": "SFC-2026-023", "width": 1}, {"from": "Skilled Trades \u0026 Pre-Apprenticeship", "relation": "ENROLLED_IN", "to": "SFC-2026-025", "width": 1}, {"from": "SFC-2026-006", "relation": "ENROLLED_IN", "to": "Occupational Bridging Program", "width": 1}, {"from": "Occupational Bridging Program", "relation": "ENROLLED_IN", "to": "SFC-2026-021", "width": 1}, {"from": "Occupational Bridging Program", "relation": "ENROLLED_IN", "to": "SFC-2026-026", "width": 1}, {"from": "Occupational Bridging Program", "relation": "ENROLLED_IN", "to": "SFC-2026-027", "width": 1}, {"from": "Occupational Bridging Program", "relation": "ENROLLED_IN", "to": "SFC-2026-028", "width": 1}, {"from": "Occupational Bridging Program", "relation": "ENROLLED_IN", "to": "SFC-2026-030", "width": 1}, {"from": "SFC-2026-007", "relation": "HAS_BARRIER", "to": "Lack of Marketable Skills", "width": 1}, {"from": "Lack of Marketable Skills", "relation": "HAS_BARRIER", "to": "SFC-2026-009", "width": 1}, {"from": "Lack of Marketable Skills", "relation": "HAS_BARRIER", "to": "SFC-2026-014", "width": 1}, {"from": "Lack of Marketable Skills", "relation": "HAS_BARRIER", "to": "SFC-2026-024", "width": 1}, {"from": "Lack of Marketable Skills", "relation": "HAS_BARRIER", "to": "SFC-2026-025", "width": 1}, {"from": "Lack of Marketable Skills", "relation": "HAS_BARRIER", "to": "SFC-2026-027", "width": 1}, {"from": "SFC-2026-009", "relation": "ENROLLED_IN", "to": "Workplace Career Connections", "width": 1}, {"from": "Workplace Career Connections", "relation": "ENROLLED_IN", "to": "SFC-2026-011", "width": 1}, {"from": "Workplace Career Connections", "relation": "ENROLLED_IN", "to": "SFC-2026-024", "width": 1}, {"from": "Workplace Career Connections", "relation": "ENROLLED_IN", "to": "SFC-2026-029", "width": 1}, {"from": "SFC-2026-010", "relation": "MATCHED_TO", "to": "VAC-1019", "width": 1}, {"from": "SFC-2026-012", "relation": "MATCHED_TO", "to": "VAC-1018", "width": 1}, {"from": "SFC-2026-015", "relation": "MATCHED_TO", "to": "VAC-1012", "width": 1}, {"from": "SFC-2026-023", "relation": "HAS_BARRIER", "to": "Credential Recognition", "width": 1}, {"from": "VAC-1001", "relation": "POSTED", "to": "Rogers Communications", "width": 1}, {"from": "Rogers Communications", "relation": "POSTED", "to": "VAC-1009", "width": 1}, {"from": "Rogers Communications", "relation": "POSTED", "to": "VAC-1013", "width": 1}, {"from": "Rogers Communications", "relation": "POSTED", "to": "VAC-1014", "width": 1}, {"from": "VAC-1002", "relation": "POSTED", "to": "Trillium Health", "width": 1}, {"from": "Trillium Health", "relation": "POSTED", "to": "VAC-1030", "width": 1}, {"from": "VAC-1003", "relation": "POSTED", "to": "Scotiabank", "width": 1}, {"from": "Scotiabank", "relation": "POSTED", "to": "VAC-1007", "width": 1}, {"from": "Scotiabank", "relation": "POSTED", "to": "VAC-1012", "width": 1}, {"from": "Scotiabank", "relation": "POSTED", "to": "VAC-1020", "width": 1}, {"from": "Scotiabank", "relation": "POSTED", "to": "VAC-1022", "width": 1}, {"from": "VAC-1004", "relation": "POSTED", "to": "Loblaw Companies", "width": 1}, {"from": "Loblaw Companies", "relation": "POSTED", "to": "VAC-1008", "width": 1}, {"from": "Loblaw Companies", "relation": "POSTED", "to": "VAC-1023", "width": 1}, {"from": "Loblaw Companies", "relation": "POSTED", "to": "VAC-1025", "width": 1}, {"from": "Loblaw Companies", "relation": "POSTED", "to": "VAC-1027", "width": 1}, {"from": "Loblaw Companies", "relation": "POSTED", "to": "VAC-1029", "width": 1}, {"from": "VAC-1005", "relation": "POSTED", "to": "City of Toronto", "width": 1}, {"from": "City of Toronto", "relation": "POSTED", "to": "VAC-1021", "width": 1}, {"from": "City of Toronto", "relation": "POSTED", "to": "VAC-1028", "width": 1}, {"from": "VAC-1006", "relation": "POSTED", "to": "Amazon Logistics", "width": 1}, {"from": "Amazon Logistics", "relation": "POSTED", "to": "VAC-1024", "width": 1}, {"from": "VAC-1010", "relation": "POSTED", "to": "Deloitte Canada", "width": 1}, {"from": "Deloitte Canada", "relation": "POSTED", "to": "VAC-1011", "width": 1}, {"from": "Deloitte Canada", "relation": "POSTED", "to": "VAC-1015", "width": 1}, {"from": "Deloitte Canada", "relation": "POSTED", "to": "VAC-1018", "width": 1}, {"from": "VAC-1016", "relation": "POSTED", "to": "TD Bank", "width": 1}, {"from": "VAC-1017", "relation": "POSTED", "to": "Bell Canada", "width": 1}, {"from": "Bell Canada", "relation": "POSTED", "to": "VAC-1026", "width": 1}, {"from": "VAC-1019", "relation": "POSTED", "to": "Aecon Group", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"barnesHut": {"gravitationalConstant": -20000, "centralGravity": 0.15, "springLength": 120}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
